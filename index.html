@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Pay Split Expense Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header-top">
+            <div>
+                <h1>Google Pay Split Expense Analyzer</h1>
+                <p class="subtitle">Upload your Google Takeout JSON file to analyze group expenses</p>
+            </div>
+            <button id="helpBtn" class="btn-help" title="How to download data from Google Takeout">?</button>
+        </div>
+
+        <!-- Help Modal -->
+        <div id="helpModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="modal-close" id="closeHelp">&times;</span>
+                <h2>How to Download JSON from Google Takeout</h2>
+                
+                <ol class="instruction-list">
+                    <li>
+                        <strong>Go to Google Takeout</strong>
+                        <br><a href="https://takeout.google.com/" target="_blank">https://takeout.google.com/</a>
+                        <br><span class="small-text">Sign in with your Google account</span>
+                    </li>
+                    
+                    <li>
+                        <strong>Find and Select "Google Pay"</strong>
+                        <br><span class="small-text">Scroll through the list of services, check only "Google Pay" (or "Google Pay Split")</span>
+                    </li>
+                    
+                    <li>
+                        <strong>Choose Export Settings</strong>
+                        <br><span class="small-text">Select "JSON" format and click "Next Step"</span>
+                    </li>
+                    
+                    <li>
+                        <strong>Create Export</strong>
+                        <br><span class="small-text">Click "Create Export" and wait for the email (may take up to 48 hours)</span>
+                    </li>
+                    
+                    <li>
+                        <strong>Download ZIP File</strong>
+                        <br><span class="small-text">Click the download link in the email</span>
+                    </li>
+                    
+                    <li>
+                        <strong>Extract the ZIP</strong>
+                        <br><span class="small-text">Extract to a folder on your computer</span>
+                    </li>
+                    
+                    <li>
+                        <strong>Find the JSON File</strong>
+                        <br><span class="small-text">Look for: <code>Takeout/Google Pay/Group_expenses.json</code></span>
+                    </li>
+                    
+                    <li>
+                        <strong>Upload Here!</strong>
+                        <br><span class="small-text">Use the "Choose JSON File" button below to upload</span>
+                    </li>
+                </ol>
+                
+                <div class="info-box">
+                    <strong>💡 Tip:</strong> Make sure you're logged into the correct Google account that has your group expenses!
+                </div>
+            </div>
+        </div>
+
+        <!-- File Upload Section -->
+        <div class="section">
+            <h2>Step 1: Upload JSON File</h2>
+            <div class="file-upload">
+                <input type="file" id="fileInput" accept=".json" />
+                <label for="fileInput" class="file-label">Choose JSON File</label>
+                <span id="fileName" class="file-name"></span>
+            </div>
+            <div id="uploadError" class="error-message"></div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="section" id="filtersSection" style="display: none;">
+            <h2>Step 2: Apply Filters</h2>
+            
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="groupSelect">Select Group:</label>
+                    <select id="groupSelect">
+                        <option value="">-- Select a Group --</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="startDate">Start Date:</label>
+                    <input type="date" id="startDate" />
+                </div>
+
+                <div class="filter-group">
+                    <label for="endDate">End Date:</label>
+                    <input type="date" id="endDate" />
+                </div>
+
+                <div class="filter-group checkbox">
+                    <input type="checkbox" id="includeClosed" />
+                    <label for="includeClosed">Include Closed Groups</label>
+                </div>
+            </div>
+
+            <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+            <button id="resetFilters" class="btn btn-secondary">Reset</button>
+        </div>
+
+        <!-- Results Section -->
+        <div class="section" id="resultsSection" style="display: none;">
+            <h2>Step 3: Results</h2>
+            
+            <div id="resultStats" class="result-stats"></div>
+
+            <div class="table-wrapper">
+                <table id="resultsTable" class="results-table">
+                    <thead>
+                        <tr id="tableHeader">
+                            <!-- Header will be generated dynamically -->
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="noResults" class="no-results" style="display: none;">
+                No expenses found matching your filters.
+            </div>
+
+            <!-- Export Section -->
+            <div class="export-section">
+                <h3>Export Options</h3>
+                <button id="exportPDF" class="btn btn-success">Export as PDF</button>
+                <button id="exportCSV" class="btn btn-success">Export as CSV</button>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
