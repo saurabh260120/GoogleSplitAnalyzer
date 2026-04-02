@@ -351,7 +351,7 @@ function exportToPDF() {
     let filtersText = `Group: ${groupName}`;
     if (startDate) filtersText += ` | From: ${startDate}`;
     if (endDate) filtersText += ` | To: ${endDate}`;
-    if (!includeClosed) filtersText += ` | Excluding Closed`;
+    if (!includeClosed) filtersText += ` | Excluding Closed Transactions`;
 
     // Create a dedicated container for PDF content
     const pdfContainer = document.createElement('div');
